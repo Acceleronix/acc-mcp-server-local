@@ -1,0 +1,142 @@
+{
+  "dxt_version": "0.1",
+  "name": "acceleronix-iot-mcp-server",
+  "display_name": "Acceleronix IoT MCP Server",
+  "version": "1.0.0",
+  "description": "Local MCP server for Acceleronix IoT platform integration",
+  "long_description": "A comprehensive MCP server that provides tools to interact with the Acceleronix IoT platform. Features include product management, device control, data querying, and real-time IoT operations. Supports fan control, buzzer control, device monitoring, and data history analysis.",
+  
+  "author": {
+    "name": "Acceleronix Team",
+    "email": "support@acceleronix.io",
+    "url": "https://acceleronix.io"
+  },
+  
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/acceleronix-iot-mcp-server.git"
+  },
+  
+  "homepage": "https://acceleronix.io",
+  "documentation": "https://github.com/your-username/acceleronix-iot-mcp-server#readme",
+  "support": "https://acceleronix.io/support",
+  
+  "icon": "icon.png",
+  
+  "server": {
+    "type": "node",
+    "entry_point": "dist/local-index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/local-index.js"],
+      "env": {
+        "BASE_URL": "${user_config.base_url}",
+        "ACCESS_KEY": "${user_config.access_key}",
+        "ACCESS_SECRET": "${user_config.access_secret}",
+        "NODE_ENV": "production"
+      }
+    }
+  },
+  
+  "tools": [
+    {
+      "name": "list_products_paginated",
+      "description": "List IoT products with pagination support"
+    },
+    {
+      "name": "list_products_detailed",
+      "description": "List all IoT products with detailed information"
+    },
+    {
+      "name": "list_devices_paginated",
+      "description": "List IoT devices with pagination support"
+    },
+    {
+      "name": "get_product_tsl_json",
+      "description": "Get product TSL (Thing Specification Language) JSON"
+    },
+    {
+      "name": "get_product_thing_model",
+      "description": "Get product thing model definition"
+    },
+    {
+      "name": "get_device_detail",
+      "description": "Get detailed information about a specific device"
+    },
+    {
+      "name": "fan_switch",
+      "description": "Control fan power on/off"
+    },
+    {
+      "name": "buzzer_switch",
+      "description": "Control buzzer on/off"
+    },
+    {
+      "name": "fan_mode",
+      "description": "Set fan operating mode (low/medium/high speed)"
+    },
+    {
+      "name": "query_device_location",
+      "description": "Query device location information"
+    },
+    {
+      "name": "query_device_resources",
+      "description": "Query available device resources and capabilities"
+    },
+    {
+      "name": "read_device_data",
+      "description": "Read current device data and status"
+    },
+    {
+      "name": "query_device_data_history",
+      "description": "Query historical device data with time range"
+    },
+    {
+      "name": "query_device_event_history",
+      "description": "Query device event history and logs"
+    },
+    {
+      "name": "read_thing_model_data",
+      "description": "Get device thing model property data (real-time device data reading)"
+    },
+    {
+      "name": "get_device_latest_data",
+      "description": "Get device latest reported data (actual sensor values)"
+    }
+  ],
+  
+  "user_config": {
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Acceleronix IoT API base URL",
+      "default": "https://iot-api.acceleronix.io",
+      "required": true
+    },
+    "access_key": {
+      "type": "string",
+      "title": "Access Key",
+      "description": "Your Acceleronix IoT API access key",
+      "sensitive": true,
+      "required": true
+    },
+    "access_secret": {
+      "type": "string",
+      "title": "Access Secret",
+      "description": "Your Acceleronix IoT API access secret",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  
+  "keywords": ["mcp", "iot", "acceleronix", "claude", "cursor", "model-context-protocol", "device-control", "data-monitoring"],
+  "license": "MIT"
+}

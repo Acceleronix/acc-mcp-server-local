@@ -1,0 +1,49 @@
+# 源代码文件（已编译到 dist/）
+src/
+tsconfig.json
+
+# 开发文件和配置
+.vscode/
+.gitignore
+DXT-Guide.md
+icon.placeholder.txt
+
+# 版本控制
+.git/
+.DS_Store
+Thumbs.db
+
+# 开发依赖和构建工具
+package-lock.json
+build.sh
+
+# 日志和临时文件
+*.log
+*.tmp
+.cache/
+temp/
+
+# 测试相关
+coverage/
+.nyc_output/
+test/
+tests/
+__tests__/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# 文档草稿
+drafts/
+docs/development/
+BUILD.md
+VALIDATION.md
+
+# IDE 和编辑器文件
+*.swp
+*.swo
+.idea/
+
+# 生成的 DXT 文件
+*.dxt
